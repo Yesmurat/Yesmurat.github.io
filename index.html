@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yesmurat Sagyndyk: FPGA and RTL design</title>
+  <meta name="description" content="Electrical engineering student at Drexel (June 2027). FPGA and RTL design: satellite telemetry IP, RV64M units, and a formally verified RISC-V core taken to GDSII.">
+  <meta property="og:title" content="Yesmurat Sagyndyk: FPGA and RTL design">
+  <meta property="og:description" content="FPGA and RTL design: satellite telemetry IP, RV64M units, and a formally verified RISC-V core taken to GDSII.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yesmurat.github.io/">
+  <meta property="og:image" content="https://yesmurat.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yesmurat Sagyndyk, FPGA and RTL design, in green text on a dark background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#020a04">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 22h7l3-12h8l3 12h7' fill='none' stroke='%2300FF41' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#experience">Skip to experience</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Yesmurat Sagyndyk</h1>
+      <p class="lede">I design and verify digital hardware: FPGA datapaths, RISC-V cores, and the occasional low-latency C++. Electrical engineering at Drexel, graduating June 2027.</p>
+      <ul class="contact">
+        <li><a href="Yesmurat_Sagyndyk_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="mailto:ys695@drexel.edu">ys695@drexel.edu</a></li>
+        <li><a href="https://www.linkedin.com/in/yesmurat">LinkedIn</a></li>
+        <li><a href="https://github.com/Yesmurat">GitHub</a></li>
+      </ul>
+    </div>
+
+    <figure class="wave-wrap wrap-wide">
+      <div class="wave-scroll">
+        <svg id="wave" viewBox="0 0 1000 275" role="img" aria-labelledby="wave-title wave-desc">
+          <title id="wave-title">Timeline drawn as a waveform</title>
+          <desc id="wave-desc">Education at Drexel through June 2027. Experience: Texer.AI, April to June 2026; Ghalam, June to August 2026; VLSI and Architecture Lab, November 2026 to present. Projects: Daedalus, June to December 2025; ITCH order book, August 2026 to present. Senior design: Wildlife Collision Mitigation System, September 2026 to present.</desc>
+        </svg>
+      </div>
+      <figcaption>The past two years as a waveform. Click a segment to jump to it.</figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section id="experience" class="block">
+      <div class="wrap">
+        <h2>Experience</h2>
+
+        <article class="entry" id="vlsi">
+          <p class="when">Nov 2026 – present</p>
+          <div>
+            <h3>Undergraduate Researcher</h3>
+            <p class="org">VLSI and Architecture Laboratory (Prof. Baris Taskin), Drexel University. Remote.</p>
+            <ul>
+              <li>Working on an FPGA accelerator for Ising-model / Max-Cut combinatorial optimization; analyzing its sparse Int8 tiled dataflow.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry" id="ghalam">
+          <p class="when">Jun – Aug 2026</p>
+          <div>
+            <h3>FPGA Engineer Intern</h3>
+            <p class="org">Ghalam, Astana, Kazakhstan</p>
+            <ul>
+              <li>Owned an S-band telemetry transmit IP for a satellite on a Zynq-7000 SoC, from RTL to hardware bring-up. The design is integrated into the satellite system.</li>
+              <li>Built AXI4-Lite control/status registers, an AXI4-Stream FIFO datapath and a 128 kbps source-synchronous serial output stage.</li>
+              <li>Forwarded the output clock through an ODDR primitive and packed output registers into IOBs for deterministic clock-to-out; met timing at 100 MHz.</li>
+              <li>Verified with SVA and static timing analysis. On hardware, used System ILA to find an FSM condition bug the testbench missed, then confirmed output data and the forwarded clock on an oscilloscope.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry" id="texer">
+          <p class="when">Apr – Jun 2026</p>
+          <div>
+            <h3>RTL Design Engineer Intern</h3>
+            <p class="org">Texer.AI. Remote.</p>
+            <ul>
+              <li>Designed a multi-cycle shift-add multiplier and non-restoring divider implementing full RV64M (including W variants and divide-by-zero/overflow) with a valid/ready stall handshake, for a 5-stage core being upgraded to run Linux.</li>
+              <li>Integrated Dromajo co-simulation for per-instruction state checking. It caught a mul/div forwarding bug that signature tests missed; fixed it and added directed tests. The core passes riscv-tests, riscv-arch-tests and llvm-snippy.</li>
+              <li>Added hardware performance counters: CPI, I$/D$ hit rate, branch-predictor accuracy.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <div class="wrap">
+        <h2>Projects</h2>
+
+        <article class="project" id="daedalus">
+          <header class="project-head">
+            <h3>Daedalus</h3>
+            <p class="when">Jun – Dec 2025</p>
+          </header>
+          <p class="pitch">A 5-stage pipelined RV32IM RISC-V core in SystemVerilog, verified formally and against reference models, then taken from RTL to a DRC/LVS-clean layout on SkyWater 130 nm with open-source tools.</p>
+          <p>It has machine-mode CSRs, exceptions and interrupts, branch prediction at fetch, and optional split L1 caches. The hardest part was the physical design. Timing-driven pipeline changes raised the clock 11% and cut area 9%.</p>
+
+          <table class="spec">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Conditions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Clock frequency</th><td>137 MHz</td><td>SKY130, core only</td></tr>
+              <tr><th scope="row">Core area</th><td>0.41 mm²</td><td>DRC and LVS clean</td></tr>
+              <tr><th scope="row">CoreMark/MHz</th><td>2.75</td><td>Single-cycle memory</td></tr>
+              <tr><th scope="row">CoreMark/MHz</th><td>2.73</td><td>4 KB L1 caches, 10-cycle main memory, CPI 1.17</td></tr>
+              <tr><th scope="row">Formal checks</th><td>184</td><td>riscv-formal, with single-cycle and stalling memory</td></tr>
+              <tr><th scope="row">Test programs</th><td>106</td><td>riscv-tests, riscv-arch-test, interrupt tests; Spike trace comparison</td></tr>
+            </tbody>
+          </table>
+
+          <p class="stack">SystemVerilog, Verilator, Spike, riscv-formal, OpenLane, SKY130</p>
+          <p class="links"><a href="https://github.com/Yesmurat/Daedalus">Source on GitHub</a> <a href="https://github.com/Yesmurat/Daedalus/tree/main/docs">Design notes</a></p>
+        </article>
+
+        <article class="project" id="itch">
+          <header class="project-head">
+            <h3>ITCH order book</h3>
+            <p class="when">Aug 2026 – present</p>
+          </header>
+          <p class="pitch">A C++17 feed handler that decodes Nasdaq TotalView ITCH 5.0 and rebuilds a live limit order book, with no external dependencies.</p>
+          <p>It replayed a full real trading day from Nasdaq with zero errors. Orders are tracked in an open-addressing hash table. An early version used tombstones for deletion and slowed down about 300x on real data as deleted slots piled up; switching to backward-shift deletion fixed it. Capacities are sized from the real day’s peaks (105,072 live orders), so memory stays flat.</p>
+
+          <table class="spec">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Conditions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Messages replayed</th><td>6,845,476</td><td>Nasdaq, 30 Dec 2019, 8 symbols</td></tr>
+              <tr><th scope="row">Errors</th><td>0</td><td>Whole day</td></tr>
+              <tr><th scope="row">Throughput</th><td>3–4M msg/s</td><td>Decode and book update, one thread</td></tr>
+              <tr><th scope="row">Book update, p50</th><td>120–185 ns</td><td>Untuned development machine</td></tr>
+              <tr><th scope="row">Book update, p99</th><td>0.75–0.9 µs</td><td>Untuned development machine</td></tr>
+              <tr><th scope="row">Peak memory</th><td>13 MB</td><td>Whole day</td></tr>
+              <tr><th scope="row">Tests</th><td>51</td><td>4 suites; CI with ASan and UBSan</td></tr>
+            </tbody>
+          </table>
+
+          <p class="stack">C++17, CMake, Python</p>
+          <p class="links"><a href="https://github.com/Yesmurat/itch-order-book">Source on GitHub</a> <a href="https://github.com/Yesmurat/itch-order-book/blob/main/DETAILS.md">Method and caveats</a></p>
+        </article>
+
+        <article class="project" id="wildlife">
+          <header class="project-head">
+            <h3>Wildlife Collision Mitigation System</h3>
+            <p class="when">Sep 2026 – present</p>
+          </header>
+          <p class="pitch">A senior design team project: a camera that spots deer near roads, with the neural network running on the camera’s own chip (Sony IMX500) next to a Raspberry Pi Zero 2 W.</p>
+          <p>Only two small YOLO models (YOLOv8n and YOLO11n) can be exported to that chip, so I moved from YOLOv8s to YOLO11n and quantized it to 8-bit to fit the chip’s 8 MB. I built the training set from two public datasets, and tested OWLv2 as an auto-labeller so new photos arrive pre-labelled for review instead of boxed by hand.</p>
+
+          <table class="spec">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Conditions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Training images</th><td>2,689</td><td>4,201 deer boxes, from ENA24 and Open Images</td></tr>
+              <tr><th scope="row">Road-photo detection</th><td>13 of 14 deer</td><td>YOLOv8s after retraining, up from 0 of 10; 0 false positives, 0.935 mAP50</td></tr>
+              <tr><th scope="row">Model size on chip</th><td>7.15 of 8 MB</td><td>YOLO11n, 8-bit, 0.887 mAP50</td></tr>
+              <tr><th scope="row">Detection, chip simulation</th><td>14 of 14 deer</td><td>Run on a PC, simulating the chip</td></tr>
+              <tr><th scope="row">Auto-labelling</th><td>14 of 14 deer</td><td>OWLv2, 0 false positives, 268 ms per image</td></tr>
+            </tbody>
+          </table>
+
+          <p class="stack">Python, Ultralytics YOLOv8 and YOLO11, OWLv2</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="block">
+      <div class="wrap">
+        <h2>Education</h2>
+        <article class="entry">
+          <p class="when">Expected Jun 2027</p>
+          <div>
+            <h3>Drexel University, Philadelphia</h3>
+            <p class="org">B.S. in Electrical Engineering, minor in Computer Science. GPA 3.74/4.0.</p>
+            <ul>
+              <li>Honors Program; Dean’s List (7 terms); A. J. Drexel Scholarship.</li>
+              <li>Coursework: Probability for Engineers (A+), Computer Architecture (A+), Digital Logic Design (A), Linear Algebra (A−), VLSI Design, ASIC Design, Computer Networks.</li>
+            </ul>
+          </div>
+        </article>
+
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>SystemVerilog, Verilog, C++, C, Python, Bash</dd></div>
+          <div><dt>Verification</dt><dd>SVA, cocotb, Verilator, Spike, Dromajo</dd></div>
+          <div><dt>Tools</dt><dd>Vivado (including ILA), Vitis, QuestaSim, Git, Linux</dd></div>
+          <div><dt>Interfaces</dt><dd>AXI4-Lite, AXI4-Stream</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Get in touch at <a href="mailto:ys695@drexel.edu">ys695@drexel.edu</a>, or find me on <a href="https://www.linkedin.com/in/yesmurat">LinkedIn</a> and <a href="https://github.com/Yesmurat">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script src="waveform.js" defer></script>
+  <script src="rain.js" defer></script>
+</body>
+</html>

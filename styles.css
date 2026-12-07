@@ -1,0 +1,270 @@
+/* Tokens ---------------------------------------------------------------- */
+:root {
+  /* Matrix palette: phosphor green on a green-black screen. Dark only. */
+  --paper: #020a04;
+  --ink: #c6f2cf;
+  --muted: #7fc690;
+  --rule: #12301c;
+  --accent: #00ff41;
+  --accent-soft: #06331a;
+  --glow: rgba(0, 255, 65, 0.4);
+
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-4: clamp(2.5rem, 7vw, 4.75rem);
+
+  --measure: 44rem;
+  --wide: 68rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  color-scheme: dark;
+}
+
+/* Base ------------------------------------------------------------------ */
+
+/* Digital rain (rain.js): a fixed canvas behind everything. Full strength at the
+   edges, faint behind the text column so the content stays readable. */
+.rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 70%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 70%, #000 100%);
+}
+
+/* Turns the rain off (rain.js). Solid background so it stays readable over text. */
+.rain-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.9rem;
+  font: 500 0.875rem/1 var(--mono);
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.rain-toggle:hover { color: var(--accent); border-color: var(--accent); }
+@media (pointer: coarse) { .rain-toggle { min-height: 2.75rem; } }
+/* Below ~1024px the text column leaves no empty margin for a floating button,
+   so it becomes an ordinary button at the end of the page. */
+@media (max-width: 64rem) {
+  .rain-toggle { position: static; margin-top: 1rem; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Anchor links (the waveform segments, the skip link) glide instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variation-settings: "wdth" 100;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem;
+}
+.skip:focus { top: 1rem; }
+
+.wrap, .wrap-wide { margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+.wrap-wide { max-width: calc(var(--wide) + 2 * var(--gutter)); }
+
+/* Hero ------------------------------------------------------------------ */
+.hero { padding-block: clamp(3rem, 10vw, 6.5rem) 1rem; }
+
+.hero h1 {
+  font-size: var(--step-4);
+  font-weight: 760;
+  font-variation-settings: "wdth" 116;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+  text-shadow: 0 0 22px var(--glow);
+}
+
+.lede {
+  margin: 1.25rem 0 0;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 38rem;
+}
+
+.contact {
+  list-style: none; padding: 0; margin: 1.75rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem;
+}
+.contact a { font-weight: 560; }
+
+/* Waveform -------------------------------------------------------------- */
+.wave-wrap { margin-block: clamp(2.5rem, 7vw, 4rem) 0; }
+/* The waveform sits on a solid "scope screen" so the rain doesn't run through it. */
+.wave-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem 1rem 0.5rem;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+#wave { display: block; width: 100%; min-width: 960px; height: auto; overflow: visible; }
+
+.wave-wrap figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+#wave text { font-family: var(--mono); }
+.w-tick { stroke: var(--rule); stroke-width: 1; }
+.w-tick.major { stroke: var(--muted); }
+.w-axis, .w-grad { fill: var(--muted); font-size: 13px; }
+.w-name { fill: var(--muted); font-size: 14px; }
+.w-clk { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+.w-hiz { stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 2 4; }
+.w-bus { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--glow)); }
+.w-seg { outline: none; }
+.w-seg:hover .w-bus, .w-seg:focus-visible .w-bus { fill: var(--accent-soft); }
+.w-seg:focus-visible .w-bus { stroke-width: 3; }
+.w-label { fill: var(--ink); font-size: 14px; } /* keep in step with LABEL_PX in waveform.js */
+.w-label-bg { fill: var(--paper); }
+.w-future { fill: var(--paper); opacity: 0.72; }
+/* Decoration above the bus boxes: let clicks fall through to the box underneath. */
+.w-future, .w-label, .w-label-bg, .w-cursor { pointer-events: none; }
+.w-seg .w-label, .w-seg .w-label-bg { pointer-events: auto; }
+.w-cursor { stroke: var(--accent); stroke-width: 1.5; filter: drop-shadow(0 0 4px var(--glow)); }
+.w-cursor-label { fill: var(--accent); font-size: 13px; font-weight: 500; }
+
+/* Sections -------------------------------------------------------------- */
+.block { padding-block: clamp(3rem, 8vw, 5rem) 0; }
+
+.block h2 {
+  font-size: var(--step-2);
+  font-weight: 720;
+  font-variation-settings: "wdth" 110;
+  margin-bottom: 1.75rem;
+}
+
+h3 { font-size: var(--step-1); font-weight: 650; }
+
+.when {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2rem;
+}
+
+.org { margin: 0.25rem 0 0; color: var(--muted); }
+
+.entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 2.25rem;
+  scroll-margin-top: 1.5rem;
+}
+.entry ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.entry li { margin-bottom: 0.4rem; }
+.entry li::marker { color: var(--muted); }
+
+/* Projects -------------------------------------------------------------- */
+.project { margin-bottom: 4rem; scroll-margin-top: 1.5rem; }
+.project + .project { padding-top: 0.5rem; }
+
+.project-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.project-head h3 {
+  font-size: var(--step-2);
+  font-weight: 720;
+  font-variation-settings: "wdth" 104;
+}
+
+.project > p { margin: 1rem 0 0; }
+.pitch { font-size: var(--step-1); line-height: 1.45; }
+
+.spec {
+  width: 100%;
+  margin-top: 1.75rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.spec caption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.spec thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+  padding: 0 0.75rem 0.4rem 0;
+}
+.spec tbody th, .spec td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.spec tbody th { font-weight: 500; white-space: nowrap; }
+.spec td:nth-child(2) { font-weight: 680; white-space: nowrap; font-size: var(--step-0); }
+.spec td:last-child { color: var(--muted); padding-right: 0; }
+
+.project .stack { color: var(--muted); font-size: var(--step--1); margin-top: 1.25rem; }
+.project .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.5rem; font-weight: 560; }
+
+/* Education ------------------------------------------------------------- */
+.skills { margin: 0.5rem 0 0; display: grid; gap: 0.6rem; }
+.skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; }
+.skills dt { color: var(--muted); font-size: var(--step--1); padding-top: 0.15rem; }
+.skills dd { margin: 0; }
+
+/* Footer ---------------------------------------------------------------- */
+.foot { padding-block: 4rem 3rem; color: var(--muted); }
+.foot p { margin: 0; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+
+/* Small screens --------------------------------------------------------- */
+@media (max-width: 40rem) {
+  .rain { -webkit-mask-image: none; mask-image: none; opacity: 0.16; }
+  .entry, .skills div { grid-template-columns: 1fr; gap: 0.15rem; }
+  .entry .when { padding-top: 0; }
+  .spec thead { display: none; }
+  .spec tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--rule); padding-block: 0.5rem; }
+  .spec tbody th, .spec td { border: 0; padding: 0; }
+  .spec td:last-child { grid-column: 1 / -1; font-size: 0.875rem; }
+  .spec td:nth-child(2) { text-align: right; }
+}
+
+@media print {
+  .wave-wrap, .skip, .rain, .rain-toggle { display: none; }
+  body { background: #fff; color: #000; }
+}
